@@ -1,0 +1,2 @@
+import { LayoutDashboard, List, Plus, Wallet, Target, BarChart3, PiggyBank, Repeat, Calendar, Tags, Settings } from "lucide-react";
+export const NAV = [["Dashboard", LayoutDashboard], ["Transactions", List], ["Add Expense", Plus], ["Income", Wallet], ["Budgets", Target], ["Reports", BarChart3], ["Savings Goals", PiggyBank], ["Recurring", Repeat], ["Calendar", Calendar], ["Categories", Tags], ["Settings", Settings]];

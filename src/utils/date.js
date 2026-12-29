@@ -1,0 +1,10 @@
+export const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+export const now = new Date();
+export const TODAY = iso(now);
+export const Y = now.getFullYear(), M = now.getMonth();
+export const WEEK_START = iso(new Date(Y, M, now.getDate() - ((now.getDay() + 6) % 7)));
+export const MONTH_START = iso(new Date(Y, M, 1));
+export const PREV_START = iso(new Date(Y, M - 1, 1));
+export const PREV_END = iso(new Date(Y, M, 0));
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const timeNow = () => new Date().toTimeString().slice(0, 5);
