@@ -31,7 +31,8 @@ const PAGES = {
 };
 
 export default function App() {
-  const { page, go, form, lastBackup } = useApp();
+  const { page, go, form, lastBackup, tx, goals, subs } = useApp();
+  const hasData = tx.length + goals.length + subs.length > 0;
   const backupDue = !lastBackup || Date.now() - Date.parse(lastBackup) > 7 * 86400000;
   const Page = PAGES[page];
   return (
@@ -42,9 +43,9 @@ export default function App() {
           <h1 className="text-2xl font-bold">{page === "Add Expense" && (form.id || form.type === "income") ? "Transaction" : page}</h1>
           <button className={primary + " hidden md:block"} onClick={() => go("Add Expense")}>+ Add expense</button>
         </header>
-        {backupDue && page !== "Settings" && (
+        {hasData && backupDue && page !== "Settings" && (
           <button onClick={() => go("Settings")} className="w-full rounded-lg border border-amber-300 bg-amber-50 p-3 text-left text-sm text-amber-900">
-            Back up your data. No backup in the last 7 days. Tap to open Settings.
+            Keep a safety copy: you have not downloaded a backup in the last 7 days. Tap here, then press “Download backup”.
           </button>
         )}
         {page === "More" ? (

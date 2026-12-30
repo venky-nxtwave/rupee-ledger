@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import { AppProvider } from "./context/AppContext";
 import "./index.css";
+import startFresh from "./data/startFresh";
+
+startFresh();
 
 // Ask the browser not to clear this site's data when space runs low.
 navigator.storage?.persist?.();

@@ -11,10 +11,10 @@ export function AppProvider({ children }) {
   const [page, setPage] = usePersistentState("page", "Dashboard");
   const [tx, setTx] = usePersistentState("tx", seed);
   const [cats, setCats] = usePersistentState("categories", ["Food", "Transport", "Shopping", "Household", "Bills", "Entertainment", "Health"]);
-  const [limits, setLimits] = usePersistentState("limits", { Overall: 50000, Food: 10000, Transport: 8000, Shopping: 6000, Entertainment: 3000 });
-  const [balance, setBalance] = usePersistentState("balance", 125000);
-  const [goals, setGoals] = usePersistentState("goals", [{ name: "Emergency fund", saved: 90000, target: 200000 }, { name: "New laptop", saved: 45000, target: 80000 }, { name: "Travel", saved: 12000, target: 60000 }]);
-  const [subs, setSubs] = usePersistentState("recurring", [{ name: "Netflix", amount: 649, category: "Entertainment", due: "2027-01-15" }, { name: "Internet", amount: 999, category: "Bills", due: "2026-12-30" }, { name: "Rent", amount: 18000, category: "Household", due: "2027-01-05" }]);
+  const [limits, setLimits] = usePersistentState("limits", {});
+  const [balance, setBalance] = usePersistentState("balance", 0);
+  const [goals, setGoals] = usePersistentState("goals", []);
+  const [subs, setSubs] = usePersistentState("recurring", []);
   const blank = { type: "expense", title: "", amount: "", category: "Food", method: "UPI", date: TODAY, time: timeNow() };
   const [form, setForm] = usePersistentState("draft", blank);
   const [error, setError] = useState("");
