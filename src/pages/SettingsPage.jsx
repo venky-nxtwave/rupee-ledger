@@ -5,31 +5,54 @@ import Card from "../components/Card";
 import { useApp } from "../context/AppContext";
 
 export default function SettingsPage() {
-  const { lastBackup, setLastBackup, tx, setTx, cats, setCats, limits, setLimits, balance, setBalance, goals, setGoals, subs, setSubs } = useApp();
-  const data = { tx, cats, limits, balance, goals, subs };
-  const download = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-    a.download = "rupee-ledger-backup-" + TODAY + ".json";
-    a.click();
-    setLastBackup(TODAY);
+  const { lastBackup, setLastBackup, tx, setTx, cats, setCats, limits, setLimits, balance, setBalance, goals, setGoals, subs, setSubs, from } = useApp();
+  const download = async () => {
+    try {
+      const { buildWorkbook } = await import("../utils/excel");
+      const bytes = await buildWorkbook({ tx, cats, limits, balance, goals, subs }).xlsx.writeBuffer();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      a.download = "rupee-ledger-backup-" + TODAY + ".xlsx";
+      a.click();
+      setLastBackup(TODAY);
+    } catch {
+      alert("Backup failed. Please try again.");
+    }
   };
   const restore = async (e) => {
+    const input = e.target;
+    const file = input.files[0];
+    if (!file) return;
     try {
-      const d = JSON.parse(await e.target.files[0].text());
-      if (![d.tx, d.cats, d.goals, d.subs].every(Array.isArray) || !d.limits) throw new Error();
-      if (!confirm("Replace all current data with this backup?")) return;
-      setTx(d.tx); setCats(d.cats); setLimits(d.limits); setBalance(d.balance); setGoals(d.goals); setSubs(d.subs);
-    } catch {
-      alert("That is not a valid backup file.");
+      let d;
+      if (file.name.toLowerCase().endsWith(".json")) {
+        d = JSON.parse(await file.text());
+        if (![d.tx, d.cats, d.goals, d.subs].every(Array.isArray) || !d.limits) throw new Error("That is not a Rupee Ledger backup.");
+      } else {
+        const { readWorkbook } = await import("../utils/excel");
+        d = await readWorkbook(await file.arrayBuffer());
+      }
+      const partial = d.range && d.range !== "All" ? "WARNING: this file is not marked as a full export, so older entries may be missing.\n\n" : "";
+      if (!confirm(partial + "The file has " + d.tx.length + " transactions. The app has " + tx.length + ". Replace your current data with the file?")) return;
+      setTx(d.tx);
+      if (d.cats?.length) setCats(d.cats);
+      if (d.limits) setLimits(d.limits);
+      if (d.balance !== undefined) setBalance(d.balance);
+      if (d.goals) setGoals(d.goals);
+      if (d.subs) setSubs(d.subs);
+      alert("Restore complete.");
+    } catch (error) {
+      alert("Nothing was changed. " + error.message);
+    } finally {
+      input.value = "";
     }
   };
   return (
     <Card title="Settings" className="max-w-xl space-y-4">
       <label className="block text-sm">Current account balance (₹)<input type="number" className={input} value={balance} onChange={(e) => setBalance(Number(e.target.value))} /></label>
-      <button className={primary} onClick={download}>Download backup</button>
+      <button className={primary} onClick={download}>Download backup (Excel)</button>
       <p className="text-sm text-slate-500">Last backup on this device: {lastBackup ? dmy(lastBackup) : "never"}</p>
-      <label className="block text-sm">Restore from backup<input type="file" accept=".json" className={input} onChange={restore} /></label>
+      <label className="block text-sm">Restore from backup (.xlsx or .json)<input type="file" accept=".xlsx,.json" className={input} onChange={restore} /></label>
     </Card>
   );
 }

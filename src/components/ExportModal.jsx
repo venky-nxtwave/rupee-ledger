@@ -7,7 +7,7 @@ import { TODAY, iso } from "../utils/date";
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
 
 export default function ExportModal({ onClose }) {
-  const { tx, limits, balance, goals, subs } = useApp();
+  const { tx, cats, limits, balance, goals, subs } = useApp();
   const [range, setRange] = useState("All");
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
@@ -23,7 +23,7 @@ export default function ExportModal({ onClose }) {
 
   const build = async () => {
     const { buildWorkbook } = await import("../utils/excel");
-    return buildWorkbook({ tx: rows, limits, balance, goals, subs }).xlsx.writeBuffer();
+    return buildWorkbook({ tx: rows, cats, limits, balance, goals, subs, range }).xlsx.writeBuffer();
   };
 
   const run = async (action) => {
