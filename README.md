@@ -34,4 +34,3 @@ A cloud database with login (for example Supabase) for sync between devices. Not
 3. In Vercel: Project > Settings > Environment Variables, add
    RESEND_API_KEY (the key), EMAIL_TO (that same email), EXPORT_CODE (a long password you choose).
 4. Redeploy. Never put these values in the code or on GitHub.
-# rupee-ledger

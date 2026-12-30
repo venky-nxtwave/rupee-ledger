@@ -10,6 +10,7 @@ import CalendarView from "./pages/CalendarView";
 import Categories from "./pages/Categories";
 import SettingsPage from "./pages/SettingsPage";
 import Sidebar from "./components/Sidebar";
+import InstallApp from "./components/InstallApp";
 import BottomNav from "./components/BottomNav";
 import NavLink from "./components/NavLink";
 import { useApp } from "./context/AppContext";
@@ -43,6 +44,7 @@ export default function App() {
           <h1 className="text-2xl font-bold">{page === "Add Expense" && (form.id || form.type === "income") ? "Transaction" : page}</h1>
           <button className={primary + " hidden md:block"} onClick={() => go("Add Expense")}>+ Add expense</button>
         </header>
+        <InstallApp dismissible />
         {hasData && backupDue && page !== "Settings" && (
           <button onClick={() => go("Settings")} className="w-full rounded-lg border border-amber-300 bg-amber-50 p-3 text-left text-sm text-amber-900">
             Keep a safety copy: you have not downloaded a backup in the last 7 days. Tap here, then press “Download backup”.

@@ -1,6 +1,7 @@
 import { dmy } from "../utils/finance";
 import { TODAY } from "../utils/date";
 import { input, primary } from "../data/constants";
+import InstallApp from "../components/InstallApp";
 import Card from "../components/Card";
 import { useApp } from "../context/AppContext";
 
@@ -49,6 +50,7 @@ export default function SettingsPage() {
   };
   return (
     <Card title="Settings" className="max-w-xl space-y-4">
+      <InstallApp />
       <label className="block text-sm">Current account balance (₹)<input type="number" className={input} value={balance} onChange={(e) => setBalance(Number(e.target.value))} /></label>
       <button className={primary} onClick={download}>Download backup (Excel)</button>
       <p className="text-sm text-slate-500">Last backup on this device: {lastBackup ? dmy(lastBackup) : "never"}</p>

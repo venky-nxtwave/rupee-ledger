@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Installed app: keep content clear of the notch and the gesture bar. */
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    overscroll-behavior-y: none;
+  }
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
